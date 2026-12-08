@@ -138,7 +138,13 @@
     }
 
     // 4. Perbarui posisi kendaraan dan catat sesi keluar-masuk ke histori
-    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const nowStr = new Date().getFullYear() + '-' +
+      String(new Date().getMonth() + 1).padStart(2, '0') + '-' +
+      String(new Date().getDate()).padStart(2, '0') + ' ' +
+      String(new Date().getHours()).padStart(2, '0') + ':' +
+      String(new Date().getMinutes()).padStart(2, '0') + ':' +
+      String(new Date().getSeconds()).padStart(2, '0');
+      
     if (arahDipilih === 'MASUK') {
       vehicles[vehIndex].posisi = 'di_dalam';
       histori.unshift({

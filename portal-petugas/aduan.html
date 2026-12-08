@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Aduan - Sekarep Park</title>
+
+  <!-- Menggunakan CSS yang sama dengan halaman scanner -->
+  <link rel="stylesheet" href="assets/css/scanner.css">
+</head>
+<body>
+
+  <!-- Header navigasi petugas -->
+  <header class="petugas-topbar">
+    <div class="petugas-brand">
+      <span class="brand-mark">SP</span>
+      <span>Sekarep Park - Manajemen Aduan</span>
+    </div>
+
+    <!-- Navigasi dan informasi petugas -->
+    <div class="petugas-controls">
+      <a href="scanner.html" class="btn-ptg">Kembali ke Scanner</a>
+      <span id="ptgNameBadge" class="petugas-badge"></span>
+      <button type="button" class="btn-ptg btn-ptg-danger" id="ptgLogoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- Panel daftar aduan pengguna -->
+  <main class="log-table-wrap">
+    <section class="panel-box">
+      <h2 class="panel-title">Daftar Aduan Pengguna</h2>
+      <p class="panel-sub">Kelola laporan dan perbarui status aduan pengguna.</p>
+
+      <!-- Tabel data aduan -->
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Aduan</th>
+              <th>Pengguna</th>
+              <th>Kategori dan Deskripsi</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <!-- Data aduan ditampilkan melalui JavaScript -->
+          <tbody id="aduanTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Memanggil file penyimpanan dan autentikasi -->
+  <script src="../portal-pengguna/assets/js/store.js"></script>
+  <script src="assets/js/auth-petugas.js"></script>
+  <script src="assets/js/aduan.js"></script>
+
+</body>
+</html>

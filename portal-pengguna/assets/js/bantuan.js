@@ -9,68 +9,27 @@
   const descInput = document.getElementById('csDeskripsi');
   const errEl = document.getElementById('csError');
 
-  // Mengubah status tiket secara berurutan: Menunggu -> Diproses -> Selesai
-  function nextStatusTiket(status) {
-    if (status === 'Menunggu') return 'Diproses';
-    if (status === 'Diproses') return 'Selesai';
-    return 'Menunggu';
-  }
 
-  // Merender tabel daftar tiket bantuan milik pengguna aktif
-  function renderTickets() {
-    const tickets = readCollection(STORE_KEYS.TIKET_CS).filter((t) => t.userId === user.id);
-    if (tickets.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" class="muted" style="text-align: center;">Belum ada tiket bantuan.</td></tr>';
-      return;
-    }
+    // Merender tabel daftar tiket bantuan milik pengguna aktif
+    function renderTickets() {
+      const tickets = readCollection(STORE_KEYS.TIKET_CS).filter(
+        (t) => t.userId === user.id
+      );
 
-    tbody.innerHTML = tickets.map((t) => {
-      const badgeClass = t.status_tiket === 'Selesai'
-        ? 'badge-active'
-        : t.status_tiket === 'Diproses'
-        ? 'badge-accent'
-        : 'badge-muted';
-
-      return `
+      tbody.innerHTML = tickets.map((t) => `
         <tr>
           <td>
             <strong>${t.id} - ${t.kategori}</strong>
-            <div class="muted small">${t.plat_terkait ? 'Plat: ' + t.plat_terkait + ' - ' : ''}${t.deskripsi}</div>
-          </td>
-          <td>${t.tanggal}</td>
-          <td><span class="badge ${badgeClass}">${t.status_tiket}</span></td>
-          <td>
-            <div class="row-gap">
-              <button type="button" class="btn btn-outline btn-sm" data-step-ticket="${t.id}">Ubah Status</button>
-              <button type="button" class="btn btn-outline btn-sm" data-delete-ticket="${t.id}">Hapus</button>
+            <div class="muted small">
+              ${t.plat_terkait ? 'Plat: ' + t.plat_terkait + ' - ' : ''}
+              ${t.deskripsi}
             </div>
           </td>
+          <td>${t.tanggal}</td>
+          <td>${t.status_tiket}</td>
         </tr>
-      `;
-    }).join('');
-
-    // Pasang aksi ubah status tiket
-    tbody.querySelectorAll('[data-step-ticket]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const updated = readCollection(STORE_KEYS.TIKET_CS).map((t) =>
-          t.id === btn.dataset.stepTicket ? { ...t, status_tiket: nextStatusTiket(t.status_tiket) } : t
-        );
-        writeCollection(STORE_KEYS.TIKET_CS, updated);
-        renderTickets();
-      });
-    });
-
-    // Pasang aksi hapus tiket tertentu
-    tbody.querySelectorAll('[data-delete-ticket]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const updated = readCollection(STORE_KEYS.TIKET_CS).filter((t) => t.id !== btn.dataset.deleteTicket);
-        writeCollection(STORE_KEYS.TIKET_CS, updated);
-        feedbackEl.textContent = 'Tiket bantuan berhasil dihapus.';
-        feedbackEl.classList.add('show');
-        renderTickets();
-      });
-    });
-  }
+      `).join('');
+    }
 
   // Validasi dan pengiriman tiket baru dari form CS
   document.getElementById('csForm').addEventListener('submit', (e) => {
