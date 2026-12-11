@@ -121,12 +121,6 @@
     return 'Diajukan';
   }
 
-  function nextStatusCetak(status) {
-    if (status === 'diajukan') return 'dicetak';
-    if (status === 'dicetak') return 'siap_diambil';
-    return 'diajukan';
-  }
-
   // Merender daftar pengajuan cetak kartu fisik beserta tombol Ubah Status dan Hapus
   function renderStatusCetak() {
     const cards = readCollection(STORE_KEYS.KARTU_FISIK).filter((c) => c.userId === user.id);
